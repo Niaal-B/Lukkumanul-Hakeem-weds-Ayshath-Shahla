@@ -236,6 +236,8 @@ strong { font-weight: 700; }
   .content > *:nth-child(4) { animation-delay: .3s; }
   .content > *:nth-child(5) { animation-delay: .4s; }
   .content > *:nth-child(6) { animation-delay: .5s; }
+  .content > *:nth-child(7) { animation-delay: .6s; }
+  .content > *:nth-child(8) { animation-delay: .7s; }
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
     to   { opacity: 1; transform: none; }
@@ -472,3 +474,44 @@ body {
 
 /* React mount point: let the card fill the frame exactly as in the static page */
 #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- Minimal ornaments ---------- */
+/* thin double gold frame, like the border of a printed card */
+.frame {
+  position: absolute;
+  inset: clamp(10px, 2.4vw, 18px);
+  z-index: 3;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+.cover-panel > .frame { z-index: 0; }
+
+/* line – diamond – line */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(180px, 50%);
+  margin: 0 auto clamp(22px, 4vw, 34px);
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+.divider::before { background: linear-gradient(to left, var(--gold), transparent); }
+.divider::after  { background: linear-gradient(to right, var(--gold), transparent); }
+.divider i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+/* spacing where dividers sit */
+.content > .divider:has(+ .details) { margin-top: clamp(36px, 7vw, 60px); margin-bottom: 0; }
+.cover-couple .divider { margin: clamp(14px, 2.6vh, 22px) auto 0; width: 120px; }
+.cover-couple .cover-date { margin-top: clamp(10px, 2vh, 16px); }
+.divider + .details { margin-top: clamp(22px, 4vw, 34px); }

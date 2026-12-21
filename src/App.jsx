@@ -22,6 +22,11 @@ function Name({ children, as: Tag = 'h1' }) {
   )
 }
 
+// thin gold line – diamond – line
+function Divider() {
+  return <span className="divider" aria-hidden="true"><i /></span>
+}
+
 function Lineage({ lines }) {
   return (
     <p className="lineage">
@@ -83,11 +88,13 @@ export default function App() {
           }}
         >
           <span className="cover-panel">
+            <span className="frame" aria-hidden="true" />
             <span className="cover-title">{inv.cover.title}</span>
             <span className="cover-couple">
               <Name as="span">{inv.groom.name}</Name>
               <span className="cover-and">&amp;</span>
               <Name as="span">{inv.bride.name}</Name>
+              <Divider />
               <span className="cover-date">{inv.cover.date}</span>
             </span>
             <span className="cover-foot">
@@ -99,10 +106,12 @@ export default function App() {
       )}
 
       <main className="card">
+        <div className="frame" aria-hidden="true" />
 
         <div className="scroller" ref={scrollerRef} onScroll={onScroll}>
           <div className="content">
             <p className="bismillah">{inv.bismillah}</p>
+            <Divider />
 
             <p className="host">
               <strong className="host-name">{inv.host.name}</strong><br />
@@ -126,6 +135,7 @@ export default function App() {
               <Lineage lines={inv.bride.lineage} />
             </section>
 
+            <Divider />
             <section className="details">
               <p>{inv.details.opener}</p>
               <p className="date">

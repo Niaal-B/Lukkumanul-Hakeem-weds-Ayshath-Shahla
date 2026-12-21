@@ -1,8 +1,6 @@
 // All text on the invitation lives here.
 
 export const invitation = {
-  theme: 'dark', // 'dark' (black & gold) or 'light' (cream & sage)
-
   cover: {
     title: 'Wedding Invitation',
     family: 'K.T HOUSE', // shown at the bottom of the cover

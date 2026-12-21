@@ -83,7 +83,6 @@ export default function App() {
           }}
         >
           <span className="cover-panel">
-            <span className="cover-paint" aria-hidden="true" />
             <span className="cover-title">{inv.cover.title}</span>
             <span className="cover-couple">
               <Name as="span">{inv.groom.name}</Name>
@@ -100,14 +99,20 @@ export default function App() {
       )}
 
       <main className="card">
-        <div className="paint top" aria-hidden="true" />
-        <div className="paint bottom" aria-hidden="true" />
 
         <div className="scroller" ref={scrollerRef} onScroll={onScroll}>
           <div className="content">
             <p className="bismillah">{inv.bismillah}</p>
 
-            <p className="host"><strong>{inv.host.name}</strong><br />{inv.host.place}</p>
+            <p className="host">
+              <strong className="host-name">{inv.host.name}</strong><br />
+              {inv.host.place}
+              {inv.host.people?.length > 0 && (
+                <span className="host-people">
+                  {inv.host.people.map((line) => <span key={line}>{line}</span>)}
+                </span>
+              )}
+            </p>
 
             <p className="invite">{inv.invite}</p>
 
@@ -141,7 +146,7 @@ export default function App() {
 
           <a className="location" href={inv.mapUrl} target="_blank" rel="noopener" aria-label="Open location in Google Maps">
             <span className="label">Location</span>
-            <QRCodeSVG value={inv.mapUrl} level="M" bgColor="transparent" fgColor="#454a41" aria-hidden="true" />
+            <QRCodeSVG value={inv.mapUrl} level="M" bgColor="transparent" fgColor="currentColor" aria-hidden="true" />
           </a>
         </div>
 

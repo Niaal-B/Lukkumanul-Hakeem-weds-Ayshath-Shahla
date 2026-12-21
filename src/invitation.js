@@ -1,6 +1,8 @@
 // All text on the invitation lives here.
 
 export const invitation = {
+  theme: 'dark', // 'dark' (black & gold) or 'light' (cream & sage)
+
   cover: {
     title: 'Wedding Invitation',
     family: 'K.T HOUSE', // shown at the bottom of the cover
@@ -10,7 +12,12 @@ export const invitation = {
 
   bismillah: 'In the name of Allah, the most beneficent, the most merciful',
 
-  host: { name: 'K.T House', place: 'Maniyampara' },
+  host: {
+    name: 'K.T House',
+    place: 'Maniyampara',
+    // extra lines shown under the place
+    people: ['Late Mr. K.T Abdulla', 'Mrs. Thahira P.T (Wife)'],
+  },
 
   invite:
     'cordially invites and requests your presence with your family to attend and grace the auspicious day of the wedding of',
@@ -18,7 +25,7 @@ export const invitation = {
   groom: {
     name: 'Lukkumanul Hakeem K.T',
     lineage: [
-      'S/o Mr. K.T Abdulla & Mrs. Thahira P.T',
+      'S/o Late Mr. K.T Abdulla & Mrs. Thahira P.T',
       'Grand S/o Late Yousuf Haji Kandal & Late P.T Ibrahim Master',
     ],
   },

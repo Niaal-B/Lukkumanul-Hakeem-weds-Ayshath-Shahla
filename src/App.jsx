@@ -83,7 +83,6 @@ export default function App() {
           }}
         >
           <span className="cover-panel">
-            <span className="cover-paint" aria-hidden="true" />
             <span className="cover-title">{inv.cover.title}</span>
             <span className="cover-couple">
               <Name as="span">{inv.groom.name}</Name>
@@ -100,7 +99,6 @@ export default function App() {
       )}
 
       <main className="card">
-        <div className="paint" aria-hidden="true" />
 
         <div className="scroller" ref={scrollerRef} onScroll={onScroll}>
           <div className="content">

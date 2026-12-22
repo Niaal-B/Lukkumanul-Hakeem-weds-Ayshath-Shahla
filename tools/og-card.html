@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Source for public/preview.jpg (the WhatsApp / social link preview image).
+     Regenerate with: npm run og-image   (needs Google Chrome + ImageMagick) -->
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family: "Pinyon Script"; src: url(../src/assets/pinyon-script.woff2) format("woff2"); }
+  @font-face { font-family: "Arizonia"; src: url(../src/assets/arizonia.woff2) format("woff2"); }
+  @font-face { font-family: "Jura"; font-weight: 400 700; src: url(../src/assets/jura.woff2) format("woff2"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; background: #000; overflow: hidden; }
+  body {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Jura", sans-serif; color: #ead09a; text-align: center;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, #17130b 0%, #000 70%);
+  }
+  /* thin double gold frame */
+  .frame { position: absolute; inset: 26px; border: 1.5px solid rgba(234, 208, 154, .55); }
+  .frame::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(234, 208, 154, .25); }
+  .eyebrow { font-size: 21px; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; margin-bottom: 26px; }
+  .name {
+    font-family: "Pinyon Script", cursive; font-size: 86px; line-height: 1.12; white-space: nowrap;
+    background: linear-gradient(100deg, #c9a24e 0%, #f3dca6 35%, #fff4d6 50%, #f0d496 65%, #c9a24e 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding: .08em .3em;
+    margin: -.08em 0;
+    filter: drop-shadow(0 0 10px rgba(234, 208, 154, .18));
+  }
+  .amp { font-family: "Arizonia", cursive; font-size: 54px; line-height: 1; color: #f0d496; margin: 2px 0 0; }
+  .divider { display: flex; align-items: center; gap: 14px; width: 260px; margin: 26px 0 22px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; }
+  .divider::before { background: linear-gradient(to left, #ead09a, transparent); }
+  .divider::after { background: linear-gradient(to right, #ead09a, transparent); }
+  .divider i { width: 8px; height: 8px; border: 1.5px solid #ead09a; transform: rotate(45deg); }
+  .date { font-size: 25px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; }
+  .venue { margin-top: 12px; font-size: 21px; font-weight: 600; letter-spacing: .14em; opacity: .85; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="eyebrow">Nikah Invitation</div>
+  <div class="name">Lukkumanul Hakeem K.T</div>
+  <div class="amp">&amp;</div>
+  <div class="name">Ayshath Shahla</div>
+  <div class="divider"><i></i></div>
+  <div class="date">Sunday · 17 January 2027 · 11 AM</div>
+  <div class="venue">K.T House, Maniyampara</div>
+</body>
+</html>

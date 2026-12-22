@@ -22,15 +22,13 @@
 }
 
 :root {
-  /* Theme: black, sage watercolour, bright gold lettering */
+  /* Theme: black with bright gold lettering */
   --gold: #ead09a;          /* main text + accents (bright for readability) */
   --gold-bright: #ecd49a;   /* hover / emphasis */
   --shine: #fff6dc;         /* highlight sweeping across the names */
   --ink: #000;              /* card colour */
   --page: #111;             /* page behind the card */
   --bg-card: none;
-  /* brush-stroke strip of the painting, with its cream paper removed */
-  --bg-cover: url("./assets/brush-stroke-dark.webp");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,28 +59,6 @@ body {
 }
 
 
-/* One watercolour brush stroke behind the middle of the card. It stays put
-   while the text scrolls over it, dimmed so the lettering stays readable.
-   Shows only the stroke strip of the painting (rows 470-900 of 1376). */
-.paint {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(125%, 70vh);
-  aspect-ratio: 768 / 430;
-  background: var(--bg-cover) center / 100% 100% no-repeat;
-  opacity: .2;
-  transform: translate(-50%, -50%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-          mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  animation: drift 16s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-@keyframes drift {
-  from { transform: translate(-50%, -50%) translateX(-2%) scale(1); }
-  to   { transform: translate(-50%, -50%) translateX(2%)  scale(1.05); }
-}
-@media (prefers-reduced-motion: reduce) { .paint { animation: none !important; } }
 
 .content { position: relative; z-index: 1; }
 
@@ -279,23 +255,6 @@ html.no-intro .content > *, html.no-intro .card { animation: none !important; tr
   background: var(--bg-card), var(--ink);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
 }
-.cover-panel > :not(.cover-paint) { position: relative; z-index: 1; }
-/* the painted brush stroke across the middle of the cover. Only the stroke
-   strip of the painting is used (the source image has a hard edge above it),
-   faded softly at top and bottom so it melts into the paper. */
-.cover-paint {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(112%, 96vh);
-  aspect-ratio: 768 / 430;
-  transform: translate(-50%, -50%);
-  background: var(--bg-cover) center / 100% 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-          mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  transition: transform 1.6s cubic-bezier(.22,.61,.36,1), filter 1.2s ease;
-}
-.cover.opening .cover-paint { transform: translate(-50%, -50%) scale(1.15); filter: blur(2px); }
 .cover:focus-visible { outline: 1px solid var(--gold); outline-offset: -10px; }
 
 .cover-title {
@@ -310,7 +269,7 @@ html.no-intro .content > *, html.no-intro .card { animation: none !important; tr
 }
 
 
-/* couple's names over the painting, on a soft cream glow so they stay readable */
+/* couple's names in the middle of the cover */
 .cover-couple {
   position: relative;
   display: flex;
@@ -318,21 +277,10 @@ html.no-intro .content > *, html.no-intro .card { animation: none !important; tr
   align-items: center;
   text-align: center;
   transition: transform .8s ease, opacity .6s ease;
-  /* deeper gold on the cover so the names stand out against the painting */
+  /* brighter gold for the names on the cover */
   --gold: #ecd49a;
   --gold-bright: #ecd49a;
   --shine: #fffaea;
-}
-.cover-couple::before {
-  content: "";
-  position: absolute;
-  inset: -28% -16%;
-  z-index: -1;
-  background: rgba(0, 0, 0, .62);
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
-          mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }
 .cover-couple .name {
   /* on the cover, names keep a large size and wrap onto balanced lines on phones */
@@ -385,7 +333,7 @@ html.no-intro .content > *, html.no-intro .card { animation: none !important; tr
 }
 @keyframes hint { 50% { opacity: .55; } }
 
-/* opening: the painting zooms softly while the cover fades, then the page fades in */
+/* opening: the cover fades, then the page fades in */
 .card { transition: opacity 1.1s ease, transform 1.4s cubic-bezier(.22,.61,.36,1), filter 1.1s ease; }
 html.covered .card { opacity: 0; transform: scale(.97); filter: blur(4px); }
 
@@ -482,7 +430,6 @@ body {
     transparent var(--fade-solid), #000 var(--fade),
     #000 calc(100% - var(--fade)), transparent calc(100% - var(--fade-solid)));
 }
-.card .paint { z-index: 0; }
 /* QR scrolls with the text at every size */
 .scroller .location {
   position: static;
@@ -495,12 +442,5 @@ body {
 /* React mount point: let the card fill the frame exactly as in the static page */
 #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 
-/* faint dark shadow so small text stays crisp where it crosses the painting */
+/* faint dark shadow keeps the small text crisp */
 .content p { text-shadow: 0 0 10px rgba(0, 0, 0, .95), 0 1px 3px rgba(0, 0, 0, .95); }
-/* darker band behind the text column, so it reads cleanly over the painting */
-.card .paint::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 45% 60% at 50% 50%, rgba(0, 0, 0, .55), transparent);
-}

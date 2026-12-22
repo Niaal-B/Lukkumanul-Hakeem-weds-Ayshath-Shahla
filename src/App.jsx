@@ -148,7 +148,7 @@ export default function App() {
 
           <a className="location" href={inv.mapUrl} target="_blank" rel="noopener" aria-label="Open location in Google Maps">
             <span className="label">Location</span>
-            <QRCodeSVG value={inv.mapUrl} level="M" bgColor="transparent" fgColor="#141815" aria-hidden="true" />
+            <QRCodeSVG value={inv.mapUrl} level="M" bgColor="transparent" fgColor="#000" aria-hidden="true" />
           </a>
         </div>
 

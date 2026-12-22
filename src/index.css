@@ -22,14 +22,13 @@
 }
 
 :root {
-  /* Theme: deep green-charcoal, sage watercolour, bright gold lettering */
+  /* Theme: black, sage watercolour, bright gold lettering */
   --gold: #ead09a;          /* main text + accents (bright for readability) */
   --gold-bright: #ecd49a;   /* hover / emphasis */
   --shine: #fff6dc;         /* highlight sweeping across the names */
-  --ink: #141815;           /* card colour */
-  --page: #0b0d0b;          /* page behind the card */
-  /* soft lift in the middle of the card so it isn't flat */
-  --bg-card: radial-gradient(ellipse 90% 70% at 50% 45%, #1d231e, rgba(20, 24, 21, 0));
+  --ink: #000;              /* card colour */
+  --page: #111;             /* page behind the card */
+  --bg-card: none;
   /* brush-stroke strip of the painting, with its cream paper removed */
   --bg-cover: url("./assets/brush-stroke-dark.webp");
 }
@@ -329,7 +328,7 @@ html.no-intro .content > *, html.no-intro .card { animation: none !important; tr
   position: absolute;
   inset: -28% -16%;
   z-index: -1;
-  background: rgba(20, 24, 21, .62);
+  background: rgba(0, 0, 0, .62);
   -webkit-backdrop-filter: blur(10px);
           backdrop-filter: blur(10px);
   -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
@@ -346,8 +345,8 @@ html.no-intro .content > *, html.no-intro .card { animation: none !important; tr
 /* cream halo around each letter (drawn on the glow layer, under the gold) */
 .cover-couple .name .glow {
   text-shadow:
-    0 0 .08em rgba(10, 12, 10, .95),
-    0 0 .22em rgba(10, 12, 10, .75);
+    0 0 .08em rgba(0, 0, 0, .95),
+    0 0 .22em rgba(0, 0, 0, .75);
 }
 .cover-couple .name:last-of-type .shine { animation-delay: 1.2s; }
 .cover-and {
@@ -497,11 +496,11 @@ body {
 #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 
 /* faint dark shadow so small text stays crisp where it crosses the painting */
-.content p { text-shadow: 0 0 10px rgba(8, 10, 8, .95), 0 1px 3px rgba(8, 10, 8, .95); }
+.content p { text-shadow: 0 0 10px rgba(0, 0, 0, .95), 0 1px 3px rgba(0, 0, 0, .95); }
 /* darker band behind the text column, so it reads cleanly over the painting */
 .card .paint::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 45% 60% at 50% 50%, rgba(20, 24, 21, .55), transparent);
+  background: radial-gradient(ellipse 45% 60% at 50% 50%, rgba(0, 0, 0, .55), transparent);
 }

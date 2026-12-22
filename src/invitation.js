@@ -47,8 +47,8 @@ export const invitation = {
 
   // tel: is the dialable number, label is what's displayed
   contacts: [
-    { tel: '+919745023663', label: '+91 9745023663' },
     { tel: '+919895284511', label: '+91 9895284511' },
+    { tel: '+919745023663', label: '+91 9745023663' },
   ],
 
   // The QR code is generated from this link automatically

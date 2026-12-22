@@ -33,6 +33,8 @@ export const invitation = {
     lineage: [
       'D/o Mr. Mohammed K & Mrs. Zainaba',
       'Grand D/o Late Abbas Niduvambady & Late Kadar Mugu',
+      'Shahla Manzil, America Road, Kalathur,',
+      'Via-Kumbala, Kasaragod.',
     ],
   },
 

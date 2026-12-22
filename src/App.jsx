@@ -2,22 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { invitation as inv } from './invitation.js'
 
-// Pinyon Script's capital C reads like an E, so swap it for Arizonia's
-function withAltC(text) {
-  return text.split(/(C)/).map((part, i) =>
-    part === 'C' ? <span key={i} className="c-alt">C</span> : part,
-  )
-}
-
-// The script names never wrap, so long names shrink to fit. Both names share
-// one size (set by the longer) so they stay balanced. 17 chars fits at full size.
-const nameFit = Math.min(1, 17 / Math.max(inv.groom.name.length, inv.bride.name.length))
-
 function Name({ children, as: Tag = 'h1' }) {
   return (
-    <Tag className="name" style={{ '--fit': nameFit }}>
-      <span className="shine">{withAltC(children)}</span>
-      <span className="glow" aria-hidden="true">{withAltC(children)}</span>
+    <Tag className="name">
+      <span className="shine">{children}</span>
+      <span className="glow" aria-hidden="true">{children}</span>
     </Tag>
   )
 }
